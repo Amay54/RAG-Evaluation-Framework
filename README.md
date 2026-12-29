@@ -294,3 +294,51 @@ GitHub: [@Amay54](https://github.com/Amay54)
 ---
 
 **Built to evaluate RAG systems beyond generated answers — focusing on quality, reliability, safety, and performance.**
+## 🔄 Automated Regression Testing
+
+The project includes an automated regression testing module to compare RAG system performance before and after code changes.
+
+### Key Features
+
+- **Baseline Capture:** Stores evaluation metrics from the current stable version.
+- **Latest Run Evaluation:** Executes the evaluation scripts on the updated RAG pipeline.
+- **Automated Comparison:** Compares baseline and latest evaluation results.
+- **Regression Detection:** Highlights metrics that have deteriorated after code changes.
+- **Question-Level Analysis:** Identifies individual questions where evaluation performance has dropped.
+- **JSON Reports:** Saves baseline, latest run, and comparison results for future analysis.
+
+### Evaluations Included
+
+The regression runner currently executes:
+
+1. **RAG Triad Evaluation** – Context relevance, faithfulness, and answer relevancy.
+2. **Safety & Domain Evaluation** – PII leakage, toxicity, and domain adherence.
+3. **Reliability Evaluation** – Success rate, error rate, retry count, and execution time.
+
+### How to Run
+
+**1. Capture the baseline**
+
+```powershell
+.\.venv\Scripts\python.exe evals/regression/regression_runner.py --mode baseline
+```
+
+**2. Compare the latest system performance against the baseline**
+
+```powershell
+.\.venv\Scripts\python.exe evals/regression/regression_runner.py --mode compare
+```
+
+### Generated Reports
+
+The regression module generates:
+
+| Report | Description |
+|---|---|
+| `baseline.json` | Stores the initial evaluation metrics |
+| `latest_run.json` | Stores the latest evaluation results |
+| `comparison.json` | Contains baseline vs latest comparison and regression status |
+
+This module helps identify performance degradation and maintain consistent RAG system quality as the application evolves.
+
+*Note: The current regression runner covers the three evaluation modules listed above. Additional evaluation modules can be integrated in future iterations.*
