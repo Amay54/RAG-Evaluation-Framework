@@ -1,0 +1,30 @@
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local databases and vector storage
+data/qdrant_db/
+*.sqlite
+*.db
+
+# Evaluation outputs
+evals/*_results.csv
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
